@@ -46,6 +46,14 @@ let package = Package(
 			],
 			resources: [
 				.process("PrivacyInfo.xcprivacy")
+			],
+
+			// mpv draws video frames for an embedding app only through OpenGL or in software, so the plugin's textures
+			// use OpenGL, which macOS deprecated in 10.14 but still ships. These defines hide its deprecation warnings,
+			// as the podspec does. Later: measure mpv's software path in place of OpenGL, or draw with Metal, and drop
+			// both the OpenGL code and the defines.
+			swiftSettings: [
+				.unsafeFlags(["-Xcc", "-DGL_SILENCE_DEPRECATION", "-Xcc", "-DCOREVIDEO_SILENCE_GL_DEPRECATION"])
 			]
 		),
 		.binaryTarget(
