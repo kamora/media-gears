@@ -299,7 +299,7 @@ video_encodersgpl_options = [
 ]
 
 # The ffmpeg and ffprobe programs, with what apps run them for besides playback: probing, and sampled frames scaled to
-# grayscale and written out raw (clipsniff's fingerprints).
+# grayscale and written out raw (VideoSniff's fingerprints).
 programs_options = [
 	'--enable-ffmpeg',
 	'--enable-ffprobe',
